@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+  <style>
+    /* ===GLOBAL=== */
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+    }
+
+    body {
+    background: url('river.gif') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    overflow: hidden;
+    -webkit-user-select: none;
+    }
+
+    .overlay {
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.45);
+    pointer-events: none;
+    }
+
+    /* ===NAVBAR=== */
+    nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    }
+
+    nav a {
+    color: white;
+    margin-left: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+    }
+    nav a:hover { opacity: 0.6; }
+
+    /* ===HAMBURGER (MOBILE)=== */
+    .hamburger {
+    -webkit-tap-highlight-color: transparent;
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+    }
+
+    /* ===SLIDE SIDEBAR MENU (MOBILE)=== */
+    .sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;  
+    width: 260px;
+    height: 100vh;
+    background: rgba(0,0,0,0.78);
+    backdrop-filter: blur(8px);
+    padding: 80px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    transition: 0.35s ease;
+    z-index: 999;
+    }
+
+    .sidebar a {
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    }
+
+    .sidebar.show {
+    left: 0;   
+    }
+
+    .sidebar-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    z-index: 998;
+    }
+
+    .sidebar-overlay.show {
+    display: block;
+    }
+
+    /* hamburger */
+    .hamburger {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    }
+
+    /* ===RESPONSIVE=== */
+    @media (max-width: 780px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    nav .logo {
+        font-size: 23px;
+    }
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none !important;
+    }
+
+    #content {
+        padding: 25px;
+        margin-top: 20px;
+    }
+
+    .about-flex {
+        flex-direction: column;
+    }
+
+    .gallery {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-inner {
+        width: 100%;
+        max-width: 300px;
+    }
+
+     .about-wrap {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+
+    .about-flex {
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .about-box,
+    .skill-box {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .skill-table td,
+    .skill-table th {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .gallery {
+        width: 100%;
+        padding: 0 10px;
+        gap: 18px;
+    }
+
+    .card-inner {
+        width: 100%;
+        max-width: 330px;
+    }
+
+    .card-inner img {
+        height: 170px;
+    }
+    }
+
+    /* NAV MOBILE DROPDOWN */
+    .nav-links {
+    display: flex;
+    gap: 20px;
+    }
+
+    @media (max-width: 780px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(6px);
+        width: 200px;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 0 0 0 15px;
+        display: none;
+    }
+
+    .nav-links a {
+        margin: 10px 0 !important;
+        display: block;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    #content {
+        padding: 20px;
+        height: auto;
+    }
+
+    .about-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .about-box, .skill-box {
+        width: 100%;
+    }
+
+    .card-inner {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .gallery {
+        flex-direction: column;
+    }
+    }
+
+    /* ===MAIN CONTENT WRAPPER=== */
+    #content {
+    margin-bottom: 14px;
+    position: absolute;
+    top: 80px;
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    text-align: center;
+    }
+
+
+    /* ===PAGE TRANSITIONS=== */
+    .exit {
+    animation: exitAnime .45s ease forwards;
+    }
+    .enter {
+    animation: enterAnime .55s ease forwards;
+    }
+
+    @keyframes exitAnime {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(10px) scale(0.98); }
+    }
+
+    @keyframes enterAnime {
+    0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+
+    /* ===PROFILE IMAGE=== */
+    img.profile {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 20px;
+    }
+
+    /* ===SOCIAL ICONS=== */
+    .socials {
+    -webkit-tap-highlight-color: transparent;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    }
+
+    .socials a svg {
+    width: 36px;
+    height: 36px;
+    fill: white;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.7));
+    transition: 0.25s;
+    }
+
+    .socials a:hover svg {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px white);
+    }
+
+    /* ===ABOUT + SKILL LAYOUT=== */
+    .about-wrap {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    }
+
+    .about-flex {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 30px;
+    width: 100%;
+    }
+
+    .about-box p {
+    text-align: left;
+    }
+
+    /* About & Skill Boxes */
+    .about-box, 
+    .skill-box {
+    flex: 1;
+    background: rgba(255,255,255,0.12);
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid rgba(255,255,255,0.4);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 14px rgba(255,255,255,0.25);
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 220px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.9s ease;
+    }
+
+    .about-box.show,
+    .skill-box.show {
+    opacity: 1;
+    transform: translateY(0);
+    }
+
+    .skill-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    }
+
+    /* ===SKILL TABLE=== */
+    .skill-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    }
+
+    .skill-table th {
+    padding: 12px;
+    background: rgba(255,255,255,0.1);
+    font-weight: bold;
+    }
+
+    .skill-table td {
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Bar */
+    .bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 8px;
+    overflow: hidden;
+    backdrop-filter: blur(3px);
+    }
+
+    .fill {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #4CAF50, #2ecc71);
+    transition: width 0.8s ease;
+    }
+
+    /* Levels */
+    .fill.html { width: 95%; }
+    .fill.css  { width: 70%; }
+    .fill.js   { width: 30%; }
+    .fill.ui   { width: 45%; }
+
+    /* ===PROJECT GALLERY=== */
+    .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+    justify-content: center;
+    }
+
+    .project-card {
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+    }
+
+    .card-inner {
+    width: 330px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding-bottom: 12px;
+    border: 2px solid white;
+    backdrop-filter: blur(4px);
+    transition: 0.3s;
+    }
+
+    .card-inner img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    }
+
+    .card-title {
+    margin-top: 10px;
+    font-size: 19px;
+    font-weight: bold;
+    }
+
+    .project-card:hover .card-inner {
+    transform: scale(1.07);
+    box-shadow: 0 0 15px white;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <nav>
+    <div class="logo"><strong>· イザナギ ·</strong></div>
+
+    <!-- DESKTOP NAV -->
+    <div class="nav-links">
+        <a onclick="show('home')">Home</a>
+        <a onclick="show('about')">About</a>
+        <a onclick="show('gallery')">Gallery</a>
+    </div>
+
+    <!-- MOBILE HAMBURGER -->
+    <div class="hamburger" onclick="openSidebar()">☰</div>
+
+  </nav>
+
+  <!-- MOBILE SLIDE SIDEBAR -->
+  <div class="sidebar">
+    <a onclick="show('home'); closeSidebar()">Home</a>
+    <a onclick="show('about'); closeSidebar()">About</a>
+    <a onclick="show('gallery'); closeSidebar()">Gallery</a>
+  </div>
+
+  <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <div id="content"></div>
+
+<script>
+  const pages = {
+    home: `
+        <div>
+            <img src='pfp.jpg' class='profile'>
+            <h1>Surya Wisnu Gautama</h1><br>
+            <p>Student • Web Developer • Gamer<br>スチュン  •  デベロ  •  ゲマ</p><br><br>
+
+            <div class="socials">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6281337559498" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 509 511.514"><path fill="#fff" d="M434.762 74.334C387.553 26.81 323.245 0 256.236 0h-.768C115.795.001 2.121 113.696 2.121 253.456l.001.015a253.516 253.516 0 0033.942 126.671L0 511.514l134.373-35.269a253.416 253.416 0 00121.052 30.9h.003.053C395.472 507.145 509 393.616 509 253.626c0-67.225-26.742-131.727-74.252-179.237l.014-.055zM255.555 464.453c-37.753 0-74.861-10.22-107.293-29.479l-7.72-4.602-79.741 20.889 21.207-77.726-4.984-7.975c-21.147-33.606-32.415-72.584-32.415-112.308 0-116.371 94.372-210.743 210.741-210.743 56.011 0 109.758 22.307 149.277 61.98a210.93 210.93 0 0161.744 149.095c0 116.44-94.403 210.869-210.844 210.869h.028zm115.583-157.914c-6.363-3.202-37.474-18.472-43.243-20.593-5.769-2.121-10.01-3.202-14.315 3.203-4.305 6.404-16.373 20.593-20.063 24.855-3.69 4.263-7.401 4.815-13.679 1.612-6.278-3.202-26.786-9.883-50.899-31.472a192.748 192.748 0 01-35.411-43.867c-3.712-6.363-.404-9.777 2.82-12.873 3.224-3.096 6.363-7.381 9.48-11.092a41.58 41.58 0 006.357-10.597 11.678 11.678 0 00-.508-11.09c-1.718-3.18-14.444-34.357-19.534-47.06-5.09-12.703-10.37-10.603-14.272-10.901-3.902-.297-7.911-.19-12.089-.19a23.322 23.322 0 00-16.964 7.911c-5.707 6.298-22.1 21.673-22.1 52.849s22.671 61.249 25.852 65.532c3.182 4.284 44.663 68.227 108.288 95.649 15.099 6.489 26.891 10.392 36.053 13.403a87.504 87.504 0 0025.216 3.718c4.905 0 9.82-.416 14.65-1.237 12.174-1.782 37.453-15.291 42.776-30.073s5.303-27.57 3.711-30.093c-1.591-2.524-5.704-4.369-12.088-7.615l-.038.021z"/></svg>
+                </a>
+
+                <!-- Discord -->
+                <a href="https://discord.com/users/maou_clevatess" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 365.467"><path fill="#fff" d="M378.186 365.028s-15.794-18.865-28.956-35.099c57.473-16.232 79.41-51.77 79.41-51.77-17.989 11.846-35.099 20.182-50.454 25.885-21.938 9.213-42.997 14.917-63.617 18.866-42.118 7.898-80.726 5.703-113.631-.438-25.008-4.827-46.506-11.407-64.494-18.867-10.091-3.947-21.059-8.774-32.027-14.917-1.316-.877-2.633-1.316-3.948-2.193-.877-.438-1.316-.878-1.755-.878-7.898-4.388-12.285-7.458-12.285-7.458s21.06 34.659 76.779 51.331c-13.163 16.673-29.395 35.977-29.395 35.977C36.854 362.395 0 299.218 0 299.218 0 159.263 63.177 45.633 63.177 45.633 126.354-1.311 186.022.005 186.022.005l4.388 5.264C111.439 27.645 75.461 62.305 75.461 62.305s9.653-5.265 25.886-12.285c46.945-20.621 84.236-25.885 99.592-27.64 2.633-.439 4.827-.878 7.458-.878 26.763-3.51 57.036-4.387 88.624-.878 41.68 4.826 86.43 17.111 132.058 41.68 0 0-34.66-32.906-109.244-55.281l6.143-7.019s60.105-1.317 122.844 45.628c0 0 63.178 113.631 63.178 253.585 0-.438-36.854 62.739-133.813 65.81l-.001.001zm-43.874-203.133c-25.006 0-44.75 21.498-44.75 48.262 0 26.763 20.182 48.26 44.75 48.26 25.008 0 44.752-21.497 44.752-48.26 0-26.764-20.182-48.262-44.752-48.262zm-160.135 0c-25.008 0-44.751 21.498-44.751 48.262 0 26.763 20.182 48.26 44.751 48.26 25.007 0 44.75-21.497 44.75-48.26.439-26.763-19.742-48.262-44.75-48.262z"/></svg>
+                </a>
+            </div>
+        </div>
+        `,
+
+    about: `
+        <div class="about-wrap">
+
+            <h2 class="about-title">About Me<br>《 アバウトミー 》</h2>
+
+            <div class="about-flex">
+
+                <div class="about-box">
+                    <p>
+                        👋 Hai! Saya seorang manusia normal. Hobi saya main game dan nonton anime.<br><br>
+                        ⚡ Saya senang bereksperimen supaya website terasa lebih hidup dan nyaman digunakan.
+                    </p>
+                </div>
+
+                <div class="skill-box">
+
+                    <h3 class="skill-title">My Skills</h3>
+
+                    <table class="skill-table">
+                        <tr>
+                            <th>Skill</th>
+                            <th>Level</th>
+                        </tr>
+
+                        <tr>
+                            <td>HTML</td>
+                            <td>
+                                <div class="bar"><div class="fill html"></div></div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>CSS</td>
+                            <td>
+                                <div class="bar"><div class="fill css"></div></div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>JavaScript</td>
+                            <td>
+                                <div class="bar"><div class="fill js"></div></div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>UI/UX</td>
+                            <td>
+                                <div class="bar"><div class="fill ui"></div></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div> 
+        </div> 
+        `,
+
+    gallery: `
+        <div>
+            <h2>《My Projects》</h2>
+            <br>
+            <p>click to visit!</p>
+
+            <div class='gallery' style="margin-top:25px;">
+
+            <!-- PROJECT 1 -->
+            <a href="https://wisnugautama90-cmd.github.io/linktree/" target="_blank" class="project-card">
+                <div class="card-inner">
+                <img src="web1.jpeg">
+                <p class="card-title">shinkai linktree</p>
+                </div>
+            </a>
+
+            <!-- PROJECT 2 -->
+            <a href="https://jp-playlist.web.app/" target="_blank" class="project-card">
+                <div class="card-inner">
+                <img src="web2.jpeg">
+                <p class="card-title">spotify personal</p>
+                </div>
+            </a>
+
+            <!-- PROJECT 3 -->
+            <a href="https://anime-quiz-games.web.app/" target="_blank" class="project-card">
+                <div class="card-inner">
+                <img src="web3.jpeg">
+                <p class="card-title">anime quiz</p>
+                </div>
+            </a>
+
+            </div>
+        </div>
+        `,
+  };
+
+  const content = document.getElementById('content');
+  content.innerHTML = pages.home;
+
+  function show(page){
+    content.classList.remove('enter');
+    content.classList.add('exit');
+
+    setTimeout(()=>{
+      content.innerHTML = pages[page] || 'Not found';
+      content.classList.remove('exit');
+      content.classList.add('enter');
+
+      if(page === "about") startAboutAnim();
+
+    },450);
+  }
+
+  /* ---- ABOUT ANIMATION ---- */
+  function startAboutAnim(){
+    const about = document.querySelector(".about-box");
+    const skill = document.querySelector(".skill-box");
+
+    setTimeout(()=> about.classList.add("show"), 200);
+    setTimeout(()=> skill.classList.add("show"), 600);
+  }
+
+  function toggleMenu() {
+    const nav = document.querySelector(".nav-links");
+    nav.classList.toggle("active");
+  }
+
+  function openSidebar() {
+  document.querySelector(".sidebar").classList.add("show");
+  document.querySelector(".sidebar-overlay").classList.add("show");
+}
+
+function closeSidebar() {
+  document.querySelector(".sidebar").classList.remove("show");
+  document.querySelector(".sidebar-overlay").classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
